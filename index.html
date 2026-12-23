@@ -236,6 +236,12 @@ footer small{justify-content:center;text-align:center}
 .pasos li:not(:last-child)::after{top:58px;bottom:-22px;left:25px;right:auto;border-top:0;border-left:2px dashed var(--po)}.pasos span{margin:2px 0 0}
 .retrato{width:min(100%,330px);padding-inline:30px}}
 
+/* aparición de fotos */
+.js .card.rv,.js .mos .zoom.rv,.js .retrato .rv{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1),translate .25s,rotate .25s,scale .25s,box-shadow .25s}
+.js .card.rv:not(.in),.js .mos .zoom.rv:not(.in),.js .retrato .rv:not(.in){opacity:0;transform:translateY(34px) scale(.94)}
+@media(max-width:860px){.marco>.mini{animation:flota 6s ease-in-out infinite}.marco>.mini.der{animation-delay:-3s}}
+@media(prefers-reduced-motion:reduce){.js .card.rv:not(.in),.js .mos .zoom.rv:not(.in),.js .retrato .rv:not(.in){opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -271,8 +277,8 @@ footer small{justify-content:center;text-align:center}
 </section>
 <section id="nosotros">
 <div><span class="ey">Detalles eternos</span><h2>Sobre Jazmín Eterna</h2><p>Cada ramo nace de la dedicación, la creatividad y el amor por los pequeños detalles. En Jazmín Eterna creamos flores hechas a mano para acompañar momentos especiales y convertirlos en recuerdos que perduren.</p></div>
-<div class="retrato"><figure><img data-p="jaz" alt="Jazmín, de Jazmín Eterna"><figcaption>Jazmín</figcaption></figure>
-<button class="zoom mini-a" data-z="e" aria-label="Ampliar lirio azul"><img data-p="e" alt="Lirio azul hecho a mano"></button><button class="zoom mini-b" data-z="b" aria-label="Ampliar tulipanes"><img data-p="b" alt="Tulipanes amarillos con tarjeta de agradecimiento"></button></div>
+<div class="retrato"><figure class="rv"><img data-p="jaz" alt="Jazmín, de Jazmín Eterna"><figcaption>Jazmín</figcaption></figure>
+<button class="zoom mini-a rv" data-z="e" aria-label="Ampliar lirio azul"><img data-p="e" alt="Lirio azul hecho a mano"></button><button class="zoom mini-b rv" data-z="b" aria-label="Ampliar tulipanes"><img data-p="b" alt="Tulipanes amarillos con tarjeta de agradecimiento"></button></div>
 </section>
 <section class="bloque" id="pedidos">
 <span class="ey">Es muy simple</span><h2>Cómo hacer tu pedido</h2>
