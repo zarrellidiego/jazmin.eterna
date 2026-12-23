@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jazmín Eterna | Ramos de flores eternas artesanales en Santa Cruz</title>
 <meta name="description" content="Ramos de flores eternas hechos a mano y personalizados en Santa Cruz, Argentina. Armá tu pedido y envialo por Instagram.">
-<meta name="theme-color" content="#98485F">
+<meta name="theme-color" content="#FFDBE5">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="Jazmín Eterna | Flores que duran para siempre">
@@ -509,5 +509,24 @@ $$('.flor').forEach(f=>f.addEventListener('pointerdown',()=>{f.classList.remove(
 b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));
 document.querySelectorAll('.fq-lista details').forEach(d=>{d.open=false;d.hidden=x.dataset.fq!=='todas'&&d.dataset.t!==x.dataset.fq})}))})();
 </script>
+<style>
+/* paleta rosa clarito: solo colores */
+:root{--ro:#b0476c;--roo:#8a3055;--cr:#fff3f6;--pa:#fffafb;--po:#ffd3df;--tx:#4a2a36;--gr:#765b65}
+#inicio{color:var(--roo);background:radial-gradient(circle at 92% 6%,#ffffffaa,transparent 45%),radial-gradient(circle at 4% 100%,#f7b3c866,transparent 55%),#ffdbe5}
+.pill{background:#fff}.script{color:var(--ro)}
+#inicio .btn{border-color:var(--ro);color:var(--roo)}#inicio .fill,#inicio .btn:hover{background:var(--ro);color:#fff}
+.cinta{background:#f8bccd;color:#6f2443;border-color:#fff}.cinta span::after{color:#fff}
+#personalizacion{background:#fbd9e3}#personalizacion>div:first-child,#personalizacion h2{color:var(--roo)}
+#pedidos{background:#ffdbe5;color:var(--roo)}#pedidos h2{color:var(--roo)}
+#personalizacion .ey,#pedidos .ey{color:var(--ro)}
+#pedidos .btn{background:var(--ro);border-color:var(--ro);color:#fff}
+.pasos li{color:var(--roo)}.pasos b{color:var(--ro)}.pasos li::before{background:#fff;color:var(--ro);box-shadow:0 0 0 6px #ffffff80}
+.pasos li:not(:last-child)::after{border-color:var(--ro)}
+footer{background:#ffd3df;color:#6f2443}footer::before,footer .pie-info h3,.pie-info a:hover,.pie-datos small,.pie-firma{color:var(--ro)}
+footer small{border-color:#b0476c55}.pie-datos>*{background:#fff9;border-color:#fff}.pie-datos a:hover{background:#fff}
+.pie-datos svg{background:var(--po)}.pie-sep::before,.pie-sep::after{border-color:#b0476c55}
+footer .pie-nav a{border-color:#b0476c44}footer .pie-nav a:hover{background:#fff}
+.igb{background:var(--ro)}.flor .fl{fill:var(--ro)}.flor.subir .fl{fill:var(--po)}
+</style>
 </body>
 </html>
