@@ -296,6 +296,21 @@ footer .pie-nav a:hover{background:var(--cr);color:var(--roo)}
 .pie-datos span small{display:block;text-align:left}
 .retrato{padding-bottom:104px}.retrato .zoom{width:33%}.retrato .mini-a{bottom:0}.retrato .mini-b{bottom:14px}
 @media(max-width:700px){.pie-datos{grid-template-columns:1fr;gap:10px}footer .pie-nav{display:grid;grid-template-columns:1fr 1fr}footer .pie-nav a{justify-content:center;border:1px solid #f2cdcb33}}
+/* reseñas */
+.resenas{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:980px;margin:auto}
+.resena{background:#fff;padding:12px 12px 20px;border-radius:14px;box-shadow:0 14px 30px #74334626;display:flex;flex-direction:column;rotate:-1deg;transition:rotate .25s,translate .25s}
+.resena:nth-child(even){rotate:1deg}.resena:hover{rotate:0deg;translate:0 -6px}
+.resena .zoom{aspect-ratio:4/5;border-radius:8px}.resena figcaption{padding:14px 6px 0}
+.estrellas{color:#e3a81c;font-size:1.35rem;letter-spacing:3px}
+.resena h3{font:700 1.6rem/1.1 var(--mano);color:var(--roo);margin:4px 0 8px}
+.resena blockquote{font-size:.95rem;line-height:1.5;color:var(--gr)}
+.js .resena.rv:not(.in){opacity:0;transform:translateY(60px) scale(.88)}
+.js .resena.rv{transition:opacity .8s,transform .9s cubic-bezier(.2,1.4,.4,1),rotate .25s,translate .25s}
+.desliza{display:none}
+@media(max-width:860px){.resenas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-20px;padding:14px 11vw 28px;scrollbar-width:none;max-width:none}
+.resena{flex:0 0 78vw;max-width:340px;scroll-snap-align:center}.js .resena.rv:not(.in){opacity:1;transform:none}
+.desliza{display:block;font:700 1.3rem var(--mano);color:var(--sa)}}
+@media(prefers-reduced-motion:reduce){.js .resena.rv:not(.in){opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -341,7 +356,7 @@ footer .pie-nav a:hover{background:var(--cr);color:var(--roo)}
 </section>
 <section id="galeria">
 <span class="ey">Trabajos reales</span><h2>Galería de inspiración</h2>
-<div class="mos"></div>
+<div class="resenas"></div><p class="desliza">Deslizá para ver más</p>
 </section>
 <section id="faq">
 <span class="ey">Antes de escribirnos</span><h2>Preguntas frecuentes</h2>
@@ -387,7 +402,7 @@ const P=[
 const C={todos:'Todos',ramo:'Ramos',flor:'Flores individuales',romantico:'Románticos',ocasion:'Ocasiones especiales',creativo:'Regalos creativos'};
 $('.filters').innerHTML=Object.entries(C).map(([k,v])=>`<button data-f="${k}" aria-pressed="${k=='todos'}">${v}</button>`).join('');
 $('.grid').innerHTML=P.map(([k,n,d,c])=>`<article class="card rv" data-c="${c}"><button class="zoom" data-z="${k}" aria-label="Ampliar: ${n}"><img data-p="${k}" alt="${n}. ${d}"></button><h3>${n}</h3><p>${d}</p><button class="ask" data-n="${n}">Consultar por Instagram</button></article>`).join('');
-$('.mos').innerHTML=['d','g','c','e','a','h','f','i','b'].map(k=>{const t=(P.find(p=>p[0]==k)||[0,'Lirios rosados hechos a mano'])[1];return`<button class="zoom rv" data-z="${k}" aria-label="Ampliar: ${t}"><img data-p="${k}" alt="${t}" width="${k=='e'?1:3}" height="${k=='e'?1:4}"></button>`}).join('');
+$('.resenas').innerHTML=[["d", "Ramo de lirios rosas", "Hermoso el ramo, mucho más lindo en persona. Se nota el amor y la dedicación que tiene cada detalle."], ["a", "Ramo de tulipanes amarillos", "Me encantó cómo quedó. La atención fue excelente y lo tuvo listo justo para la fecha que necesitaba."], ["h", "Ramo de Spider-Man con Hot Wheels", "Quedó increíble, exactamente como lo había pedido. Súper original y muy bien presentado. Un regalo diferente y especial."], ["i", "Tulipán rosa individual", "Un detalle precioso para regalar. Muy delicado, bien hecho y con una presentación hermosa. Lo volvería a elegir."], ["g", "Tulipán azul con Hot Wheels", "Excelente atención desde el primer momento. Cumplió con el tiempo acordado y el resultado superó mis expectativas."], ["e", "Flor azul artesanal", "Hermosa la flor, se nota muchísimo el trabajo artesanal. Jazmín fue muy amable y atenta en todo momento."], ["f", "Ramo de lirios rosas", "Era para una persona muy especial y le encantó. Los colores y la presentación son hermosos. Súper recomendable."], ["c", "Tulipanes amarillos con envoltorio rosa", "Amé el resultado. Cada detalle estaba cuidado y la combinación de colores quedó preciosa. Sin dudas volvería a comprar."], ["b", "Ramo de tulipanes amarillos", "Muy buena calidad y excelente atención. El ramo quedó hermoso y estuvo listo a tiempo. Vale totalmente la pena."]].map(([k,n,t])=>`<figure class="resena rv"><button class="zoom" data-z="${k}" aria-label="Ampliar: ${n}"><img data-p="${k}" alt="${n}"></button><figcaption><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span><h3>${n}</h3><blockquote>${t}</blockquote></figcaption></figure>`).join('');
 // carga diferida y aparición
 const load=i=>{i.decoding='async';i.src=IMG[i.dataset.p]};
 $$('img[data-now],header img').forEach(load);
@@ -415,7 +430,7 @@ document.addEventListener('click',e=>{
 const f=e.target.closest('[data-f]'),a=e.target.closest('.ask'),z=e.target.closest('[data-z]');
 if(f){$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b==f));$$('.card').forEach(c=>{c.hidden=f.dataset.f!='todos'&&!c.dataset.c.split(' ').includes(f.dataset.f);c.classList.add('in')})}
 if(a)consultar(a.dataset.n);
-if(z){list=$$('[data-z]',z.closest('.grid,.mos,.retrato,.marco')||document).filter(x=>!x.closest('[hidden]'));cur=list.indexOf(z);show();$('#lb').showModal()}
+if(z){list=$$('[data-z]',z.closest('.grid,.resenas,.retrato,.marco')||document).filter(x=>!x.closest('[hidden]'));cur=list.indexOf(z);show();$('#lb').showModal()}
 });
 // galería ampliada
 function show(){const i=$('img',list[cur]),k=list[cur].dataset.z;$('#big').src=IMG[k];$('#big').alt=$('#cap').textContent=i.alt}
