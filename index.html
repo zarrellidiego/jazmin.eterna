@@ -312,6 +312,19 @@ footer .pie-nav a:hover{background:var(--cr);color:var(--roo)}
 .desliza{display:block;font:700 1.3rem var(--mano);color:var(--sa)}}
 @media(prefers-reduced-motion:reduce){.js .resena.rv:not(.in){opacity:1;transform:none}}
 </style>
+<style>
+.fq-temas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px}
+.fq-temas button{min-height:44px;padding:6px 18px;border:2px solid var(--ro);border-radius:99px;background:var(--pa);color:var(--roo);font-weight:700;font-size:.9rem;cursor:pointer;transition:.2s}
+.fq-temas button[aria-pressed=true]{background:var(--ro);color:#fff}
+.fq-lista{max-width:980px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.fq-lista details{width:100%;margin:0;transition:box-shadow .3s,border-color .3s}.fq-lista details[hidden]{display:none}
+.fq-lista details[open]{background:var(--pa);border-color:var(--sa)}
+.fq-lista summary{display:flex;align-items:center;min-height:74px;padding:14px 56px 14px 20px}
+.fq-lista summary::after{top:50%;right:12px;translate:0 -50%;width:30px;height:30px;border-radius:50%;background:var(--po);display:grid;place-items:center}
+.fq-duda{max-width:640px;margin:34px auto 0;padding:26px 20px;border:3px dashed var(--ro);border-radius:var(--r)}
+.fq-duda h3{font:700 2rem var(--mano);color:var(--ro)}.fq-duda p{margin:6px 0 16px}
+@media(max-width:860px){.fq-lista{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#ramos">Saltar al contenido</a>
@@ -360,11 +373,21 @@ footer .pie-nav a:hover{background:var(--cr);color:var(--roo)}
 </section>
 <section id="faq">
 <span class="ey">Antes de escribirnos</span><h2>Preguntas frecuentes</h2>
-<details name="f"><summary>¿Puedo personalizar mi ramo?</summary><p>Sí. Contanos la ocasión, los colores y los detalles que imaginás con el <a href="#personalizacion">personalizador</a> o por mensaje directo.</p></details>
-<details name="f"><summary>¿Cómo hago un pedido?</summary><p>Por mensaje directo en Instagram, a @jazmin.eterna. Podés pegar ahí el resumen que genera esta página.</p></details>
-<details name="f"><summary>¿Puedo elegir cualquier color?</summary><p>Indicá tu color preferido y consultá su disponibilidad al coordinar el pedido.</p></details>
-<details name="f"><summary>¿Cómo se coordina la entrega?</summary><p>Se conversa directamente por Instagram. Contanos desde dónde escribís y para qué fecha lo necesitás.</p></details>
-<details name="f"><summary>¿Cuánto cuesta un ramo?</summary><p>Consultalo por mensaje directo, contando qué diseño te gustaría.</p></details>
+<p class="sub">Elegí un tema y encontrá tu respuesta.</p>
+<div class="fq-temas" role="group" aria-label="Temas"><button type="button" data-fq="todas" aria-pressed="true">Todas</button><button type="button" data-fq="perso" aria-pressed="false">Personalización</button><button type="button" data-fq="pedido" aria-pressed="false">Pedidos</button><button type="button" data-fq="color" aria-pressed="false">Colores y flores</button><button type="button" data-fq="entrega" aria-pressed="false">Entregas</button></div>
+<div class="fq-lista">
+<details name="f" data-t="perso"><summary>¿Puedo personalizar mi ramo?</summary><p>Sí. Elegí ocasión, color, tamaño y detalles en el <a href="#personalizacion">personalizador</a>, o contanos tu idea por mensaje directo.</p></details>
+<details name="f" data-t="perso"><summary>¿Puedo compartir una foto como inspiración?</summary><p>Sí. Adjuntala en el chat de Instagram y contanos qué te gustaría mantener o cambiar.</p></details>
+<details name="f" data-t="perso"><summary>¿Puedo sumar una dedicatoria?</summary><p>Escribila en el <a href="#personalizacion">personalizador</a> y se incluye en el resumen de tu pedido.</p></details>
+<details name="f" data-t="perso"><summary>¿Hacen diseños temáticos o con un regalo?</summary><p>Entre nuestros trabajos hay un diseño con telaraña y flores acompañadas de autos de juguete. Contanos tu idea y la conversamos.</p></details>
+<details name="f" data-t="color"><summary>¿Puedo elegir cualquier color?</summary><p>Indicá tu color preferido y consultá su disponibilidad al coordinar el pedido.</p></details>
+<details name="f" data-t="color"><summary>¿Las flores se marchitan o necesitan agua?</summary><p>No. Son flores hechas a mano, así que no necesitan agua y no se marchitan como las naturales.</p></details>
+<details name="f" data-t="pedido"><summary>¿Cómo hago un pedido?</summary><p>Por mensaje directo en Instagram, a @jazmin.eterna. Podés pegar ahí el resumen que genera esta página.</p></details>
+<details name="f" data-t="pedido"><summary>¿Cuánto cuesta un ramo?</summary><p>Consultalo por mensaje directo, contando el diseño, el tamaño y los detalles que te gustaría.</p></details>
+<details name="f" data-t="pedido"><summary>¿Con cuánta anticipación conviene escribir?</summary><p>Escribinos cuanto antes e indicá la fecha en que lo necesitás, para confirmar si es posible.</p></details>
+<details name="f" data-t="entrega"><summary>¿Cómo se coordina la entrega?</summary><p>Se conversa directamente por Instagram. Contanos desde dónde escribís y para qué fecha lo necesitás.</p></details>
+</div>
+<div class="fq-duda"><h3>¿Te quedó alguna duda?</h3><p>Escribinos y contanos qué tenés en mente.</p><a class="btn fill" href="https://ig.me/m/jazmin.eterna" target="_blank" rel="noopener">Preguntar por Instagram</a></div>
 </section>
 </main>
 <footer>
@@ -480,6 +503,11 @@ const dm=$('.dm');let dicho,ultimo=0;
 const decir=()=>{if(!dm.classList.contains('ver')||Date.now()-ultimo<12000)return;ultimo=Date.now();dm.classList.add('dice');clearTimeout(dicho);dicho=setTimeout(()=>dm.classList.remove('dice'),3500)};
 addEventListener('scroll',decir,{passive:true});
 $$('.flor').forEach(f=>f.addEventListener('pointerdown',()=>{f.classList.remove('toque');void f.offsetWidth;f.classList.add('toque');if(f==dm){dm.classList.add('dice');clearTimeout(dicho);dicho=setTimeout(()=>dm.classList.remove('dice'),2000)}}));
+</script>
+<script>
+(()=>{const b=document.querySelectorAll('[data-fq]');
+b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));
+document.querySelectorAll('.fq-lista details').forEach(d=>{d.open=false;d.hidden=x.dataset.fq!=='todas'&&d.dataset.t!==x.dataset.fq})}))})();
 </script>
 </body>
 </html>
