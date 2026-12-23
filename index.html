@@ -116,7 +116,7 @@ dialog #lc{background:var(--cr);border-color:var(--cr);color:var(--roo);font-wei
 
 /* segunda pasada: papel de regalo, polaroids y cinta */
 body{background-image:radial-gradient(#98485f12 1.5px,transparent 1.6px);background-size:22px 22px}
-#inicio{min-height:calc(100svh - 70px);border-radius:0;padding-bottom:130px;position:relative;--onda:radial-gradient(18px at 50% 0,#0000 98%,#000) 50% 100%/36px 18px repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 17px) no-repeat;-webkit-mask:var(--onda);mask:var(--onda)}
+#inicio{min-height:calc(100svh - 70px);border-radius:0 0 44px 44px;padding-bottom:130px;position:relative;--onda:radial-gradient(18px at 50% 0,#0000 98%,#000) 50% 100%/36px 18px repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 17px) no-repeat;}
 h1{font-size:clamp(3.3rem,7vw,5.8rem)}.script{font-size:clamp(3rem,6vw,4.8rem);white-space:nowrap;rotate:-2deg}
 .marco{width:min(72%,390px)}
 .marco>img:first-child{border-width:8px;border-radius:220px 220px 26px 26px;position:relative;z-index:1}
@@ -275,6 +275,10 @@ footer small{justify-content:center;text-align:center}
 .dm.dice .cartel,.dm:hover .cartel,.dm:focus-visible .cartel{opacity:1;translate:0 -50%}
 @media(max-width:860px){.marco{width:56vw}.marco>.mini{left:-33%}.marco>.mini.der{left:auto;right:-30%}.retrato{padding-inline:34px}.mos{columns:2}}
 @media(prefers-reduced-motion:reduce){.js .card.rv:not(.in),.js .mos .zoom.rv:not(.in),.js .retrato .rv:not(.in){opacity:1;transform:none}}
+/* cinta con aire y bordes prolijos */
+.cinta{rotate:-1.2deg;margin:30px -40px 46px;padding:15px 0;border-block:2px dashed #f7efe688;box-shadow:0 10px 22px #3a2a2c26}
+.cinta div{animation-duration:60s;will-change:translate}
+@media(max-width:860px){.cinta{margin:18px -30px 34px;padding:11px 0}.cinta div{animation-duration:45s;font-size:1rem}}
 </style>
 </head>
 <body>
@@ -299,7 +303,7 @@ footer small{justify-content:center;text-align:center}
 <div class="filters" role="group" aria-label="Filtrar ramos"></div>
 <div class="grid"></div>
 </section>
-<div class="cinta" aria-hidden="true"><div><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span></div></div>
+<div class="cinta" aria-hidden="true"><div><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span><span>Ramos personalizados</span><span>Flores individuales</span><span>Regalos creativos</span><span>Hecho con amor</span></div></div>
 <section style="height:24px;padding:0"></section>
 <section class="bloque" id="personalizacion">
 <div><span class="ey">Armalo a tu gusto</span><h2>Personalizá tu ramo</h2><p>Elegí tus preferencias y la nota se escribe sola. Con un toque se copia y se abre el chat: solo pegala y enviá. Las opciones se confirman al coordinar.</p></div>
