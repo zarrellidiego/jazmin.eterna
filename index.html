@@ -113,6 +113,39 @@ ol li{box-shadow:0 12px 24px #0002}
 #nosotros p{max-width:44ch;margin-inline:auto}
 .dm{opacity:0;visibility:hidden;transition:.3s}.dm.ver{opacity:1;visibility:visible}
 dialog #lc{background:var(--cr);border-color:var(--cr);color:var(--roo);font-weight:700}
+
+/* segunda pasada: papel de regalo, polaroids y cinta */
+body{background-image:radial-gradient(#98485f12 1.5px,transparent 1.6px);background-size:22px 22px}
+#inicio{min-height:calc(100svh - 70px);border-radius:0;padding-bottom:130px;position:relative;--onda:radial-gradient(18px at 50% 0,#0000 98%,#000) 50% 100%/36px 18px repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 17px) no-repeat;-webkit-mask:var(--onda);mask:var(--onda)}
+h1{font-size:clamp(3.3rem,7vw,5.8rem)}.script{font-size:clamp(3rem,6vw,4.8rem);white-space:nowrap;rotate:-2deg}
+.marco{width:min(72%,390px)}
+.marco>img:first-child{border-width:8px;border-radius:220px 220px 26px 26px;position:relative;z-index:1}
+.marco>.mini{position:absolute;aspect-ratio:3/4;width:52%;border-radius:16px;border-width:6px 6px 22px}
+.marco>.mini{left:-34%;bottom:-6%;z-index:2}
+.marco>.mini.der{left:auto;right:-30%;bottom:9%;rotate:8deg;z-index:0;animation-delay:-3s}
+.sello{z-index:3;top:-6px;right:-30px}
+.datos{margin-top:-74px}.datos li{border-style:dashed;padding:20px 10px}.datos li::before{content:'✿';color:var(--or);font-size:1.3rem;line-height:1}
+h2{font-size:clamp(2.4rem,6vw,4rem)}.ey{font-size:2.1rem;rotate:-2deg}
+.grid{gap:40px 26px;padding-top:12px}
+.card{position:relative;border:0!important;border-radius:6px;background:#fff;padding:12px 12px 18px;rotate:-1.4deg;box-shadow:0 14px 30px #74334628;transition:translate .25s,rotate .25s,box-shadow .25s,opacity .6s,transform .6s}
+.card:nth-child(even){rotate:1.4deg}.card:hover{rotate:0deg;z-index:2}
+.card::before{content:'';position:absolute;top:-13px;left:50%;translate:-50%;width:96px;height:28px;background:#f2cdcbcc;rotate:-4deg;z-index:2;pointer-events:none}
+.card:nth-child(even)::before{background:#c9d4c0cc;rotate:5deg}
+.card .zoom{border-radius:3px}.card h3{font:700 1.75rem/1.05 var(--mano)}
+.mos{columns:4;column-gap:22px}.mos .zoom{border:solid #fff;border-width:10px 10px 30px;border-radius:5px;margin-bottom:22px;rotate:-1.6deg;transition:rotate .25s,scale .25s}
+.mos .zoom:nth-child(3n){rotate:1.8deg}.mos .zoom:nth-child(3n+1){rotate:.6deg}.mos .zoom:hover{rotate:0deg;scale:1.03}
+.duo button{border-radius:200px 200px 18px 18px;border-width:8px}
+#nosotros h2{font-size:clamp(2.6rem,6vw,4.2rem)}
+.note{border:0;border-radius:8px;box-shadow:0 20px 40px #0004;padding-top:46px}
+.note::before{content:'';position:absolute;top:0;bottom:0;left:22px;width:14px;background:var(--po);opacity:.55;pointer-events:none}
+.note::after{content:'🎀';position:absolute;top:-22px;left:8px;font-size:2.6rem;rotate:-14deg}
+.note>*{margin-left:20px}
+ol{position:relative;gap:22px}ol li{padding-top:18px;border-radius:120px 120px 20px 20px}
+ol li::before{width:66px;height:66px;margin:0 auto 12px;border-radius:50%;background:var(--po);display:grid;place-items:center;font-size:2rem}
+summary{padding-block:20px}details[open]{box-shadow:0 10px 24px #74334620}
+footer{padding-top:64px}footer::before{content:'Gracias por estar acá';display:block;font:700 clamp(2.4rem,6vw,3.8rem) var(--mano);color:var(--po);margin-bottom:22px}
+@media(max-width:860px){.mos{columns:2;column-gap:12px}.mos .zoom{border-width:6px 6px 18px;margin-bottom:14px}#inicio{min-height:0}.marco{width:58vw}.marco>.mini{left:-36%}.marco>.mini.der{right:-34%;left:auto}.sello{right:-18px;top:-14px}.datos{margin-top:-60px}}
+@media(max-width:560px){.grid{gap:30px 12px}.card{padding:7px 7px 12px}.card h3{font-size:1.4rem}.card::before{width:60px;height:20px;top:-9px}.note>*{margin-left:16px}.note::before{left:14px;width:10px}}
 @media(max-width:860px){header{flex-direction:column;gap:0;padding-bottom:0}.logo{font-size:1.7rem}.logo img{width:40px;height:40px}header nav{width:100%;justify-content:space-between;gap:0;font-size:clamp(.7rem,3.3vw,.9rem)}header nav .btn{display:none}
 #inicio,#personalizacion,#nosotros{grid-template-columns:minmax(0,1fr)}#inicio{padding-top:32px;gap:48px}.marco{max-width:74vw}.mini{left:-30px}.sello{width:96px;height:96px;right:-20px}
 .datos,ol{grid-template-columns:1fr 1fr}.note{position:static}.mos{columns:2;column-gap:10px}.bloque{margin:0;border-radius:32px}section{padding-block:56px}}
@@ -132,7 +165,7 @@ dialog #lc{background:var(--cr);border-color:var(--cr);color:var(--roo);font-wei
 <h1>Flores que duran</h1><span class="script">para siempre.</span>
 <p class="lead">Ramos hechos a mano para transformar momentos especiales en recuerdos eternos.</p>
 <div class="row"><a class="btn fill" href="#ramos">Descubrir los ramos</a><a class="btn" href="#personalizacion">Personalizar mi ramo</a></div></div>
-<div class="marco" data-d="18"><img data-p="c" data-now alt="Tres tulipanes amarillos con tarjeta Feliz Día Amor"><img class="mini" data-p="f" data-now alt="Dos lirios rosados">
+<div class="marco" data-d="18"><img data-p="c" data-now alt="Tres tulipanes amarillos con tarjeta Feliz Día Amor"><img class="mini" data-p="f" data-now alt="Dos lirios rosados"><img class="mini der" data-p="e" data-now alt="Lirio azul">
 <div class="sello" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="o" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#o" textLength="278">Detalles eternos ✿ Hecho a mano ✿</textPath></text></svg><b>JE</b></div></div>
 </section>
 <ul class="datos"><li class="rv"><small>Elaboración</small><b>Artesanal</b></li><li class="rv"><small>Diseños</small><b>Personalizados</b></li><li class="rv"><small>Dónde</small><b>Santa Cruz</b></li><li class="rv"><small>Pedidos</small><b>Por Instagram</b></li></ul>
