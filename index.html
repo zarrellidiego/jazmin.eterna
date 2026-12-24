@@ -529,5 +529,35 @@ footer .pie-nav a{border-color:#b0476c44}footer .pie-nav a:hover{background:#fff
 .igb{background:var(--ro)}.flor .fl{fill:var(--ro)}.flor.subir .fl{fill:var(--po)}
 footer .pie-nav a::after{display:none}
 </style>
+<style>
+/* tarjeta "Tu pedido" */
+#personalizacion .note{position:relative;background:var(--ro);color:#fff;rotate:none;border:0;border-radius:30px;padding:46px 16px 22px;box-shadow:0 22px 44px #8a305540;outline:2px dashed #ffffffa6;outline-offset:-9px}
+#personalizacion .note::before{display:none}
+#personalizacion .note::after{content:'🎀';position:absolute;top:-28px;left:50%;translate:-50% 0;rotate:none;font-size:3rem}
+#personalizacion .note>*{margin-inline:0}
+#personalizacion .note h3{color:#fff;font-size:2.7rem;line-height:1;margin-bottom:16px}
+#personalizacion .note #sum{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.papel{background:var(--pa);color:var(--tx);border-radius:18px;padding:18px 16px 8px;text-align:left;margin-bottom:18px}
+.papel>p{font:700 1.45rem/1.15 var(--mano);color:var(--roo);text-align:center;margin-bottom:8px}
+.papel dl>div{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-top:1px dashed #e9b8c7}
+.papel dt{font-weight:700;color:var(--roo);white-space:nowrap}
+.papel dd{text-align:right;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.papel dd.vacio{color:var(--gr);font-style:italic;opacity:.85}
+#personalizacion .note .row{flex-direction:column;align-items:stretch;gap:10px;padding-inline:4px}
+#personalizacion .note .btn{background:none;border-color:#fff;color:#fff}
+#personalizacion .note .fill,#personalizacion .note .btn:hover{background:#fff;color:var(--roo)}
+#personalizacion .note textarea{color:var(--tx);margin-top:12px}
+</style>
+<script>
+(()=>{const sum=document.getElementById('sum'),box=document.createElement('div');
+box.className='papel';box.setAttribute('aria-hidden','true');sum.after(box);
+const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+function pintar(){const filas=[];
+sum.textContent.split('\n').slice(2).forEach(l=>{const m=l.match(/^(Ocasión|Color|Tamaño|Detalles|Mi idea|Dedicatoria): (.*)$/);
+if(m)filas.push([m[1],m[2]]);else if(filas.length)filas[filas.length-1][1]+='\n'+l});
+const dl=el('dl');filas.forEach(([k,v])=>{const f=el('div'),d=el('dd',v);if(v==='a definir')d.className='vacio';f.append(el('dt',k),d);dl.append(f)});
+box.replaceChildren(el('p','¡Hola, Jazmín Eterna! Quiero consultar por un ramo.'),dl)}
+new MutationObserver(pintar).observe(sum,{childList:true,characterData:true,subtree:true});pintar()})();
+</script>
 </body>
 </html>
